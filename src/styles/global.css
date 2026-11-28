@@ -53,6 +53,25 @@ h2 {
 	letter-spacing: -0.05em;
 }
 
+h3 {
+	font-family: sans-serif;
+	font-size: 2.1rem;
+	line-height: 1.2;
+	margin-top: -1.5rem;
+	margin-bottom: 0rem;
+	letter-spacing: -0.04em;
+}
+
+h4 {
+	font-family: sans-serif;
+	font-size: 1.5rem;
+	color: #b9b9bd;
+	line-height: 1.2;
+	margin-top: -0.5rem;
+	margin-bottom: 0rem;
+	letter-spacing: -0.03em;
+}
+
 p {
     color: #a1a1aa;
     line-height: 1.35;
@@ -64,6 +83,14 @@ i {
 	color: #676269;
 	line-height: 1.1;
 	font-size: 0.88rem;
+}
+
+code {
+	font-family: "Fira Code", "Consolas", "Courier New", monospace;
+	background-color: #000000;
+	padding: 4px 24px;
+	border-radius: 4px;
+	line-height: 3.0rem;
 }
 
 .btn-primary {
@@ -108,6 +135,8 @@ i {
 	max-width: 680px;
 	margin: 0 auto;
 	padding: 1rem 0;
+	border-top: 1px solid #d1d5db;
+	border-bottom: 1px solid #d1d5db;
 }
 
 .col-image img {
