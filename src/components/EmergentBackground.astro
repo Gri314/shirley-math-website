@@ -165,7 +165,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
 
     // Initialize & Bind Events
     resize();
-    window.addEventListener('resize', resize);
+    //window.addEventListener('resize', resize); // causes stuttering on Safari
     window.addEventListener('mousemove', handleMouseMove);
     animationId = requestAnimationFrame(loop);
 
