@@ -1,6 +1,8 @@
 ---
 // src/pages/tutoring.astro
 import EmergentBackground from '../components/EmergentBackground.astro';
+
+import '../styles/global.css'
 ---
 
 <html lang="en">
@@ -27,25 +29,56 @@ import EmergentBackground from '../components/EmergentBackground.astro';
     	</p>
 
         <h2>About me</h2>
-        <p>
+        
+      <p>
     		<strong>What the tutor does</strong><br>
-    		Most students typically see a benefit immediately, but great
-    		results take time. My goals are as follows:<br>
-    		1. Alleviate fear and anxiety surrounding mathematics <br>
-    		<i>You have to be thinking straight to learn anything.</i><br>
-    		2. Identify problem areas <br>
-    		<i>Practice problems, grading/feedback, corresponding with
-    		teachers, etc.</i><br>
-    		3. Target specific deficits <br>
-    		<i>Live graded feedback, homework & test review, etc.</i><br>
+        While I will always assist with homework/tests and talking to teachers
+        (typical tutor things), I attribute my student's past successes to a 
+        personalized learning process informed by the student themselves. Most students typically see a benefit immediately, but great
+        results take time. <br><br>
+    		My long-term tutoring goals are quite simple:
+    		
+        <!-- big ahh grid structure -->
+        <section class="two-col-grid">
+          <div class="col-text">
+            <!--left, top-->
+            <p>1. Alleviate fear and anxiety surrounding mathematics</p>
+          </div>
+          <div class="col-text">
+            <!--right, top-->
+            <i>Examples: Build confidence with easier problems, practice problem-solving 
+        strategies like meta-testing, etc.</i>
+          </div>
+          <div class="col-text">
+            <!--left, middle-->
+            <p>2. Identify problem areas</p>
+          </div>
+          <div class="col-text">
+            <!--right, middle-->
+            <i>Examples: Practice problems, view past feedback/scoring, corresponding with
+        teachers, acknowledge & adapt to some SPED/504 accomodations, etc.</i>
+          </div>
+          <div class="col-text">
+            <!--left, bottom-->
+            <p>3. Target specific deficits </p>
+          </div>
+          <div class="col-text">
+            <!--right, bottom-->
+            <i>Examples: Live graded feedback, homework & test review, guided test practice, etc.</i>
+          </div>
+        </section>
+
     		<br>
+    		<br>
+        <p>
     		Whether you come in with a game plan already made, or if you're
     		not sure how to improve — that's my area of expertise. <br><br>
 
-        	<strong>Education & Experience</strong><br>
-        	Master's and bachelor's in mathematics from SFASU <br>
-        	Certified Texas educator (Math 7-12) <br>
-        	4-years teaching, 8-years tutoring 
+      	<strong>Education & Experience</strong><br>
+      	Master's and bachelor's in mathematics from SFASU <br>
+      	Certified Texas educator (Math 7-12) <br>
+      	4-years teaching, 8-years tutoring 
+        </p>
     	</p>
 
         <h2>My area</h2>
@@ -74,92 +107,3 @@ import EmergentBackground from '../components/EmergentBackground.astro';
     </main>
   </body>
 </html>
-
-<style>
-  {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    font-family: sans-serif;
-    color: #f4f4f6;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-  }
-
-  .hero {
-    padding: 2rem;
-    max-width: 680px;
-    width: 100%;
-  }
-
-  .glass-card {
-    background: rgba(9, 10, 15, 0.65);
-    backdrop-filter: blur(1px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 0px;
-    padding: 0rem;
-  }
-
-  .eyebrow {
-  	font-family: sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-size: 1.0rem;
-    color: #7dd3fc;
-    display: block;
-    margin-bottom: 1rem;
-  }
-
-  h1 {
-  	font-family: "Georgia", serif;
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
-    line-height: 1.1;
-    margin-bottom: 1.25rem;
-    letter-spacing: -0.02em;
-  }
-
-  h2 {
-  	font-family: "Georgia", serif;
-  	font-size: clamp(2.25rem, 4vw, 1.5rem);
-  	line-height: 1.1;
-  	margin-bottom: 1.0rem;
-  	letter-spacing: -0.05em;
-  }
-
-  p {
-    color: #a1a1aa;
-    line-height: 1.6;
-    font-size: 1.125rem;
-    margin-bottom: 2rem;
-  }
-
-  .two-col-grid {
-  	display: grid;
-  	grid-template-columns: 1fr 1fr; 
-  	gap: 2rem;
-  	align-items: left;
-  	max-width: 680px;
-  	margin: 0 auto;
-  }
-
-  .col-image img {
-  	width: 100%;
-  	height: auto;
-  	display: block;
-  	border-radius: 8px;
-  }
-
-/* changes to be made if you're rendering from mobile */
-
-/* change columns to be stacked on top of each other */
-@media (max-width: 680px) {
-	.two-col-grid {
-		grid-template-columns: 1fr;
-	}
-}
-
-</style>
