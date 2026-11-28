@@ -10,8 +10,18 @@ DO-LATER.md
 >	You can cycle between these frames 
 >	You can generate new frames, live, without bogging down the system
 
-## Soon
+### 11/28/2026 Goals
+1. Update tutoring information
+2. Get working across devices
+3. Resolve column header bug
 
+## Soon
+1. Floating side-menu with the following features:
+	Navigation buttons
+		to other pages
+		to this page (like a document tabs on google docs)
+2. Floating top-menu with a description of how the cell-grid works
+	Takes to a separate page where you can mess with it for fun
 
 ## Eventually
 1. Change cell automata to a hex-grid?
