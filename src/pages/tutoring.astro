@@ -1,0 +1,165 @@
+---
+// src/pages/tutoring.astro
+import EmergentBackground from '../components/EmergentBackground.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Emergent Systems</title>
+  </head>
+  <body>
+    <EmergentBackground cellSize={10} baseHue={0} />
+
+    <main class="hero">
+      <div class="glass-card">
+        <span class="eyebrow">Tutoring Page</span>
+        <h1>Eli Shirley</h1>
+        <p>
+    		<strong>Contact Me</strong><br>
+    		eshirley2000@gmail.com <br><br>
+    		<strong>Please include the following:</strong><br>
+    		1. Name and way to reach you (preferrably email) <br>
+    		2. Student in question (yourself/your student) <br>
+    		3. Subject area (grade level, college course) <br>
+    		4. Availability/desired time 
+    	</p>
+
+        <h2>About me</h2>
+        <p>
+    		<strong>What the tutor does</strong><br>
+    		Most students typically see a benefit immediately, but great
+    		results take time. My goals are as follows:<br>
+    		1. Alleviate fear and anxiety surrounding mathematics <br>
+    		<i>You have to be thinking straight to learn anything.</i><br>
+    		2. Identify problem areas <br>
+    		<i>Practice problems, grading/feedback, corresponding with
+    		teachers, etc.</i><br>
+    		3. Target specific deficits <br>
+    		<i>Live graded feedback, homework & test review, etc.</i><br>
+    		<br>
+    		Whether you come in with a game plan already made, or if you're
+    		not sure how to improve — that's my area of expertise. <br><br>
+
+        	<strong>Education & Experience</strong><br>
+        	Master's and bachelor's in mathematics from SFASU <br>
+        	Certified Texas educator (Math 7-12) <br>
+        	4-years teaching, 8-years tutoring 
+    	</p>
+
+        <h2>My area</h2>
+        <section class="two-col-grid">
+        	<div class="col-text">
+				<h2> Lakeway </h2>
+				<p>... and the surrounding areas. If you're unsure, just 
+				shoot an email my way at `eshirley2000@gmail.com`.</p>
+			</div>
+    		<div class="col-image">
+    			<img src="src/images/lakeway.png" alt="A map of Lakeway, outlined to show a nearby area">
+			</div>
+    	</section>
+
+        <h2>Pricing</h2>
+        <p>
+
+    	</p>
+
+        <h2>Rules & contract</h2>
+        <p>
+
+    	</p>
+
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: sans-serif;
+    color: #f4f4f6;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+  }
+
+  .hero {
+    padding: 2rem;
+    max-width: 680px;
+    width: 100%;
+  }
+
+  .glass-card {
+    background: rgba(9, 10, 15, 0.65);
+    backdrop-filter: blur(1px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 3rem;
+  }
+
+  .eyebrow {
+  	font-family: sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 1.0rem;
+    color: #7dd3fc;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+  	font-family: "Georgia", serif;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+  	font-family: "Georgia", serif;
+  	font-size: clamp(2.25rem, 4vw, 1.5rem);
+  	line-height: 1.1;
+  	margin-bottom: 1.0rem;
+  	letter-spacing: -0.05em;
+  }
+
+  p {
+    color: #a1a1aa;
+    line-height: 1.6;
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+  }
+
+  .two-col-grid {
+  	display: grid;
+  	grid-template-columns: 1fr 1fr; 
+  	gap: 2rem;
+  	align-items: left;
+  	max-width: 680px;
+  	margin: 0 auto;
+  }
+
+  .col-image img {
+  	width: 100%;
+  	height: auto;
+  	display: block;
+  	border-radius: 8px;
+  }
+
+/* changes to be made if you're rendering from mobile */
+
+/* change columns to be stacked on top of each other */
+@media (max-width: 680px) {
+	.two-col-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+</style>

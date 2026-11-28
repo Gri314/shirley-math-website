@@ -1,0 +1,186 @@
+---
+// src/components/EmergentBackground.astro
+// Server-side props can configure the feel of the simulation
+interface Props {
+  cellSize?: number;
+  baseHue?: number;
+}
+
+const { cellSize = 5, baseHue = 210 } = Astro.props;
+---
+
+<canvas
+  id="emergent-canvas"
+  data-cell-size={cellSize}
+  data-base-hue={baseHue}
+  aria-hidden="true"
+></canvas>
+
+<style>
+  #emergent-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none; /* Lets clicks pass through to your landing page links */
+    background-color: #090a0f;
+  }
+</style>
+
+<script>
+  function initEmergentGrid() {
+    const canvas = document.getElementById('emergent-canvas') as HTMLCanvasElement;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const CELL_SIZE = Number(canvas.dataset.cellSize) || 18;
+    const GAP = 1; // Gap between squares to create the "pixel" look
+    let hue = Number(canvas.dataset.baseHue) || 210;
+
+    let cols = 0;
+    let rows = 0;
+    let grid: Float32Array;
+    let nextGrid: Float32Array;
+    let animationId: number;
+
+    // 1. Setup Grid Dimensions & Seed Initial State
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.ceil(canvas.width / CELL_SIZE);
+      rows = Math.ceil(canvas.height / CELL_SIZE);
+
+      grid = new Float32Array(cols * rows);
+      nextGrid = new Float32Array(cols * rows);
+
+      // Seed ~15% of cells with random initial strengths
+      for (let i = Math.floor(0.35*grid.length); i < Math.floor(0.75*grid.length); i++) {
+        grid[i] = Math.random() > 0.85 ? Math.random() : 0;
+      }
+    }
+
+    // Helper to safely read grid coordinates with wrap-around edges
+    function getStrength(x: number, y: number): number {
+      const wrappedX = (x + cols) % cols;
+      const wrappedY = (y + rows) % rows;
+      return grid[wrappedY * cols + wrappedX];
+    }
+
+    // 2. Apply Emergent Rules (Continuous Cellular Automaton)
+    function update() {
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          let neighborSum = 0;
+
+          // Sum the strengths of the 8 surrounding squares
+          for (let dy = -1; dy <= 1; dy++) {
+            for (let dx = -1; dx <= 1; dx++) {
+              if (dx === 0 && dy === 0) continue;
+              neighborSum += getStrength(x + dx, y + dy);
+            }
+          }
+
+          const avg = neighborSum / 8;
+          const idx = y * cols + x;
+          let current = grid[idx];
+
+          // Emergent rule: thrive in moderate density, decay if isolated or crowded
+          if (avg >= 0.22 && avg <= 0.42) {
+            current += 0.04; // Strengthen
+          } else {
+            current -= 0.025; // Decay
+          }
+
+          // Clamp strength between 0.0 and 1.0
+          nextGrid[idx] = Math.max(0, Math.min(1, current));
+        }
+      }
+
+      // Swap buffers
+      [grid, nextGrid] = [nextGrid, grid];
+    }
+
+    // 3. Render Squares Based on Strength
+    function draw() {
+      // Clear frame with slight trail or solid background
+      ctx.fillStyle = '#090a0f';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Slowly drift the color palette over time
+      hue = (hue + 0.05) % 360;
+
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const strength = grid[y * cols + x];
+          
+          // Skip drawing completely dead cells for performance
+          if (strength <= 0.01) continue;
+
+          // Map strength to alpha (kept low so background remains subtle)
+          const alpha = strength * 0.10; 
+          // Slight hue shift per cell based on its strength
+          const cellHue = (hue + strength * 15) % 360;
+
+          ctx.fillStyle = `hsla(${cellHue}, 70%, 60%, ${alpha})`;
+          ctx.fillRect(
+            x * CELL_SIZE,
+            y * CELL_SIZE,
+            CELL_SIZE - GAP,
+            CELL_SIZE - GAP
+          );
+        }
+      }
+    }
+
+    // 4. Subtle Mouse Interaction (Inject energy near cursor)
+    function handleMouseMove(e: MouseEvent) {
+      const col = Math.floor(e.clientX / CELL_SIZE);
+      const row = Math.floor(e.clientY / CELL_SIZE);
+
+      // Turn on a 3x3 cluster around the cursor to varying strengths
+      for (let dy = -2; dy <= 2; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          const x = (col + dx + cols) % cols;
+          const y = (row + dy + rows) % rows;
+          grid[y * cols + x] = Math.min(1, grid[y * cols + x] + 0.4);
+        }
+      }
+    }
+
+    // Throttle simulation speed so emergence feels organic rather than frantic
+    let lastTick = 0;
+    const TICK_RATE = 80; // ms between logic updates (~12.5 updates/sec)
+
+    function loop(timestamp: number) {
+      if (timestamp - lastTick > TICK_RATE) {
+        update();
+        lastTick = timestamp;
+      }
+      draw();
+      animationId = requestAnimationFrame(loop);
+    }
+
+    // Initialize & Bind Events
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', handleMouseMove);
+    animationId = requestAnimationFrame(loop);
+
+    // Cleanup on Astro page swap
+    document.addEventListener('astro:before-swap', () => {
+      cancelAnimationFrame(animationId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', handleMouseMove);
+    }, { once: true });
+  }
+
+  // Runs on initial load AND after Astro View Transitions
+  document.addEventListener('astro:page-load', initEmergentGrid);
+
+  // extra trigger to ensure we always get a run
+  initEmergentGrid();
+
+</script>

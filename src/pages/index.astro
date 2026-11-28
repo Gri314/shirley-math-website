@@ -1,0 +1,126 @@
+---
+// src/pages/index.astro
+import EmergentBackground from '../components/EmergentBackground.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Emergent Systems</title>
+  </head>
+  <body>
+    <EmergentBackground cellSize={10} baseHue={0} />
+
+    <main class="hero">
+      <div class="glass-card">
+        <span class="eyebrow">Welcome to shirley-math.space</span>
+        <h1>I'm Eli, and I love math.</h1>
+        <p>
+        	Nice to meet you. 
+        	I'm a young, Texas-certified, master's-in-math-graduate
+        	on a mission: 
+        	math is for everyone, and I can prove it. 
+        	<br><br>
+        	I'm still building the website, but feel free to look around!
+    	</p>
+        <div class="actions">
+          <a href="tutoring" class="btn-primary">Tutoring</a>
+          <a href="#resume" class = "btn-locked">Resumes</a>
+          <a href="#games" class = "btn-locked">Games</a>
+          <a href="#projects" class="btn-locked">Projects</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: sans-serif;
+    color: #f4f4f6;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+  }
+
+  .hero {
+    padding: 2rem;
+    max-width: 680px;
+    width: 100%;
+  }
+
+  .glass-card {
+    background: rgba(9, 10, 15, 0.65);
+    backdrop-filter: blur(1px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 3rem;
+  }
+
+  .eyebrow {
+  	font-family: sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 1.0rem;
+    color: #7dd3fc;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+  	font-family: "Georgia", serif;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    color: #a1a1aa;
+    line-height: 1.6;
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: #f4f4f6;
+    color: #090a0f;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    transition: transform 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-locked {
+  	display: inline-block;
+  	background: #4e3354;
+  	color: #774b82;
+  	text-decoration: line-through;
+  	font-weight: 600;
+  	padding: 0.75rem 1.5rem;
+  	border-radius: 8px;
+  	transition: transform 0.15s ease;
+  }
+
+  .actions {
+  	display: grid;
+  	grid-template-columns: repeat(2, 1fr);
+  	gap: 12px;
+  	padding-block: 2;
+  	max-width: 500px;
+  }
+
+</style>
