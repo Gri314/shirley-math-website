@@ -146,6 +146,25 @@ code {
 	border-radius: 8px;
 }
 
+.rainbow-text {
+	font-size: 1.5rem;
+	line-height: 2rem;
+	display: inline-block;
+	background-image: linear-gradient(
+		90deg,
+		#ff6b6b,
+		#feca57,
+		#48dbfb,
+		#5f27cd,
+		#ff9ff3,
+		#ff6b6b
+	);
+	background-size: 250% 100%;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+}
+
 /* changes for the phone or other slim browsers */
 @media (max-width: 768px) {
 	.two-col-grid {
