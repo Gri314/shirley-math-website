@@ -29,6 +29,34 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
 </style>
 
 <script>
+  function reseed(dist, args, grid){
+    // For a given distribution, unpack arguments and reseed everything
+    // dist: {"unif", "norm", "line", etc.}
+    // args: [arg1, arg2, ...] // depends on function type
+
+    // for ease of access, let p be probability
+    let p;
+
+    // empty, for custom lines
+    if (dist === "empty"){
+      return grid;
+    }
+
+    // uniformly assign cell random value
+    else if (dist === "unif-unif"){
+      p = args[0];
+      for (let i = 0; i < grid.length; i++) {
+        grid[i] = Math.random() > 1-p ? Math.random() : 0;
+      }
+      return grid;
+    }
+
+    // "i couldn't find what you were trying to say"
+    else {
+      return grid;
+    }
+  }
+
   function initEmergentGrid() {
     const canvas = document.getElementById('emergent-canvas') as HTMLCanvasElement;
     if (!canvas) return;
@@ -57,9 +85,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
       nextGrid = new Float32Array(cols * rows);
 
       // Seed ~15% of cells with random initial strengths
-      for (let i = 0; i < grid.length; i++) {
-        grid[i] = Math.random() > 0.85 ? Math.random() : 0;
-      }
+      grid = reseed("unif-unif", [0.15], grid);
     }
 
     // Helper to safely read grid coordinates with wrap-around edges
