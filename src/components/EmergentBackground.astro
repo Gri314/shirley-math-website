@@ -29,6 +29,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
 </style>
 
 <script>
+
   function reseed(dist, args, grid){
     // For a given distribution, unpack arguments and reseed everything
     // dist: {"unif", "norm", "line", etc.}
@@ -37,7 +38,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
     // for ease of access, let p be probability
     let p;
 
-    // empty, for custom lines
+    // empty (necessary for simplicity, just return immediately)
     if (dist === "empty"){
       return grid;
     }
@@ -48,16 +49,35 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
       for (let i = 0; i < grid.length; i++) {
         grid[i] = Math.random() > 1-p ? Math.random() : 0;
       }
-      return grid;
+    }
+
+    // place a square in the center and set them all to weight p
+    else if (dist === "square-centered"){
+      // args: [weight (p), radius]
+      p = args[0];
+      let r = args[1];
+      let center = Math.floor(grid.length/2);
+      console.log(center);
+      for (let i = -r; i <= r; i++){
+        for (let j = -r; j <= r; j++){
+          grid[center] = p;
+        }
+      }
     }
 
     // "i couldn't find what you were trying to say"
     else {
       return grid;
     }
+
+    // I'm done working, this is what you get
+    return grid;
+
   }
 
-  function initEmergentGrid() {
+
+
+  function initEmergentGrid(grid_type = "unif-unif") {
     const canvas = document.getElementById('emergent-canvas') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -85,8 +105,10 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
       nextGrid = new Float32Array(cols * rows);
 
       // Seed ~15% of cells with random initial strengths
-      grid = reseed("unif-unif", [0.15], grid);
+      grid = reseed(grid_type, [0.50], grid);
     }
+
+
 
     // Helper to safely read grid coordinates with wrap-around edges
     function getStrength(x: number, y: number): number {

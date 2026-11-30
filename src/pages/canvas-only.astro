@@ -2,7 +2,7 @@
 // src/pages/canvas-only.astro
 // for testing canvas
 
-import EmergentBackground from 'src/components/EmergentBackground';
+import EmergentBackground from '../components/EmergentBackground.astro';
 ---
 
 <html lang="en">
@@ -13,7 +13,7 @@ import EmergentBackground from 'src/components/EmergentBackground';
   </head>
 
   <body>
-  	<EmergentBackground/>
+  	<EmergentBackground cellSize={24} baseHue={0} />
   </body>
 
 </html>
