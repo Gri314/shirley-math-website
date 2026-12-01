@@ -59,8 +59,26 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
       let n = args[2] || 10; // ncols
       let center = Math.floor(grid.length/2);
       for (let i = -r; i <= r; i++){
-        for (let j = 0; j <= 2*r; j++){
-          grid[center + i + j*n] = 1;
+        for (let j = -r; j <= r; j++){
+          grid[center + i + j*n] = p;
+        }
+      }
+    }
+
+    // place a circle in the center and set all to weight p
+    else if (dist === "circle-centered"){
+      // args: [weight (p), radius, ncols]
+      console.log("entered");
+      p = args[0];
+      let r = args[1] || 10; // radius
+      let n = args[2] || 10; // ncols
+      let center = Math.floor(grid.length/2);
+      for (let i = -r; i <= r; i++){
+        for (let j = -r; j <= r; j++){
+          // for the square, only clear if within the circle
+          if ( i**2 + j**2 <= r**2 ){
+            grid[center + i + j*n] = 1;
+          }
         }
       }
     }
@@ -77,7 +95,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
 
 
 
-  function initEmergentGrid(grid_type = "square-centered") {
+  function initEmergentGrid(grid_type = "circle-centered") {
     const canvas = document.getElementById('emergent-canvas') as HTMLCanvasElement;
     if (!canvas) return;
 
@@ -105,7 +123,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
       nextGrid = new Float32Array(cols * rows);
 
       // Seed ~15% of cells with random initial strengths
-      grid = reseed(grid_type, [0.50, 3, cols], grid);
+      grid = reseed(grid_type, [0.50, 6, cols], grid);
     }
 
 
@@ -200,7 +218,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
 
     // Throttle simulation speed so emergence feels organic rather than frantic
     let lastTick = 0;
-    const TICK_RATE = 16.3; // ms between logic updates 
+    const TICK_RATE = 40; // ms between logic updates 
 
     function loop(timestamp: number) {
       if (timestamp - lastTick > TICK_RATE) {
