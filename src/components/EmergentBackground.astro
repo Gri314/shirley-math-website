@@ -200,7 +200,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
 
     // Throttle simulation speed so emergence feels organic rather than frantic
     let lastTick = 0;
-    const TICK_RATE = 1000; // ms between logic updates 
+    const TICK_RATE = 16.3; // ms between logic updates 
 
     function loop(timestamp: number) {
       if (timestamp - lastTick > TICK_RATE) {
