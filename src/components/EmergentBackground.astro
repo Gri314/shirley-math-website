@@ -93,8 +93,6 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
 
   }
 
-
-
   function initEmergentGrid(grid_type = "circle-centered") {
     const canvas = document.getElementById('emergent-canvas') as HTMLCanvasElement;
     if (!canvas) return;
@@ -125,8 +123,6 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
       // Seed ~15% of cells with random initial strengths
       grid = reseed(grid_type, [0.50, 6, cols], grid);
     }
-
-
 
     // Helper to safely read grid coordinates with wrap-around edges
     function getStrength(x: number, y: number): number {
@@ -173,7 +169,7 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
     function draw() {
       // Clear frame with slight trail or solid background
       ctx.fillStyle = '#090a0f';
-      ctx.fillRect(-40, -40, canvas.width + 40, canvas.height + 40);
+      ctx.fillRect(-40, -80, canvas.width + 40, canvas.height + 80);
 
       // Slowly drift the color palette over time
       hue = (hue + 0.5) % 360;
@@ -187,8 +183,10 @@ const { cellSize = 5, baseHue = 210 } = Astro.props;
 
           // Map strength to alpha (kept low so background remains subtle)
           const alpha = strength * 0.4; 
+
           // Slight hue shift per cell based on its strength
-          const cellHue = (hue + strength * 15) % 360;
+          // const cellHue = (hue + strength * 15) % 360; // doing too much?
+          const cellHue = hue
 
           ctx.fillStyle = `hsla(${cellHue}, 70%, 60%, ${alpha})`;
           ctx.fillRect(
